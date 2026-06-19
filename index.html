@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plagiarism Detection System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Plagiarism Detection System</h1>
+
+        <p class="subtitle">
+            Compare documents using advanced string matching algorithms
+        </p>
+
+        <input type="file" id="file1"
+            onchange="loadFile('file1', 'doc1')">
+        <br><br>
+
+        <textarea id="doc1"
+            placeholder="Enter Document 1 or upload a file above">
+        </textarea>
+
+        <input type="file" id="file2"
+            onchange="loadFile('file2', 'doc2')">
+        <br><br>
+
+        <textarea id="doc2"
+            placeholder="Enter Document 2 or upload a file above">
+        </textarea>
+
+        <button type="button" onclick="analyzePlagiarism()">
+            Analyze Plagiarism
+        </button>
+
+        <!-- Hidden until analysis runs -->
+        <div id="result" style="display: none;">
+
+            <h2>Similarity Score</h2>
+
+            <div class="meter">
+                <div id="progress-bar"></div>
+            </div>
+
+            <h1 id="percentage">0%</h1>
+
+            <h3 id="verdict">No analysis yet</h3>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h2>LCS</h2>
+                    <p id="lcs-score">0%</p>
+                </div>
+
+                <div class="card">
+                    <h2>KMP</h2>
+                    <p id="kmp-score">0%</p>
+                </div>
+
+                <div class="card">
+                    <h2>Rabin-Karp</h2>
+                    <p id="rk-score">0%</p>
+                </div>
+
+                <div class="card">
+                    <h2>Word Overlap</h2>
+                    <p id="word-score">0%</p>
+                </div>
+
+            </div>
+
+            <div id="matches"></div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Wire up file inputs to load text into textareas
+        function loadFile(inputId, textareaId) {
+            const file = document.getElementById(inputId).files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e =>
+                document.getElementById(textareaId).value = e.target.result;
+            reader.readAsText(file);
+        }
+    </script>
+
+</body>
+</html>
